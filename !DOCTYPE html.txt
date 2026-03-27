@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>सृष्टिः संस्कृतप्रतिष्ठानम् | Srishti Sanskrit</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #FFD700;
+      --saffron: #FF9933;
+      --deep-bg: #0A0500;
+      --card-bg: #120A00;
+      --text-light: #F0DDB8;
+      --border: #2E1A00;
+      --mid-bg: #0F0700;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      background: var(--deep-bg);
+      color: var(--text-light);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-thumb { background: var(--saffron); border-radius: 3px; }
+    ::-webkit-scrollbar-track { background: var(--deep-bg); }
+
+    /* ── Animations ── */
+    @keyframes rotateMandala { to { transform: rotate(360deg); } }
+    @keyframes counterRotate  { to { transform: rotate(-360deg); } }
+    @keyframes fadeIn  { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes shimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+    @keyframes pulse   { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
+    @keyframes spin    { to { transform: rotate(360deg); } }
+    @keyframes float   { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10,5,0,.97); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: .9rem 5%;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo-area { display: flex; align-items: center; gap: 10px; }
+    .mandala-spin { animation: rotateMandala 20s linear infinite; }
+    .nav-links a {
+      color: #A07040; text-decoration: none; margin-left: 1.8rem;
+      font-weight: 700; transition: color .2s; font-size: .95rem;
+    }
+    .nav-links a:hover { color: var(--saffron); }
+    .gold-brand {
+      background: linear-gradient(90deg,#FFD700,#FF9933,#FFD700,#FF9933);
+      background-size: 300% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      animation: shimmer 4s linear infinite;
+      font-size: 1.4rem; font-weight: 900;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 82vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 45%, #220E00 0%, #0A0500 70%);
+      padding: 2rem; position: relative; overflow: hidden;
+    }
+    .hero-ring {
+      position: absolute; border-radius: 50%;
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+      pointer-events: none;
+    }
+    .hero-glyph {
+      position: absolute; font-size: 5rem; opacity: .04;
+      color: var(--saffron); pointer-events: none;
+    }
+    .gold-text {
+      background: linear-gradient(90deg,#FFD700,#FF9933,#FFD700,#FF9933);
+      background-size: 300% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      animation: shimmer 4s linear infinite;
+      font-size: clamp(1.8rem, 5vw, 3.8rem);
+      font-weight: 900; line-height: 1.2; margin-bottom: 1rem;
+    }
+    .mandala-hero { animation: float 4s ease-in-out infinite; margin-bottom: 1.5rem; }
+    .mandala-hero svg { animation: counterRotate 30s linear infinite; }
+
+    /* ── Buttons ── */
+    .btn-gold {
+      background: linear-gradient(135deg, var(--saffron), #CC6600);
+      color: white; border: none; padding: 12px 28px;
+      border-radius: 50px; font-family: inherit;
+      font-size: .95rem; font-weight: 700; cursor: pointer; transition: all .2s;
+    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255,153,51,.4); }
+    .btn-gold:disabled { opacity: .6; cursor: default; transform: none; box-shadow: none; }
+    .btn-outline {
+      background: transparent; color: var(--saffron);
+      border: 1.5px solid var(--saffron);
+      padding: 11px 26px; border-radius: 50px;
+      font-family: inherit; font-size: .95rem; font-weight: 700;
+      cursor: pointer; transition: all .2s;
+    }
+    .btn-outline:hover { background: var(--saffron); color: white; }
+
+    /* ── AI Container ── */
+    .ai-container {
+      max-width: 860px; margin: 0 auto; padding: 3rem 1.5rem;
+    }
+    .sec-title { font-size: clamp(1.5rem,3vw,2.1rem); font-weight: 900; text-align: center; margin-bottom: .4rem; }
+    .ornament { text-align: center; color: var(--saffron); letter-spacing: 12px; font-size: 1.3rem; margin: .5rem 0 1.8rem; }
+    .sec-sub { text-align: center; color: #7A5030; font-style: italic; margin-bottom: 2rem; }
+
+    /* Tabs */
+    .tabs {
+      display: flex; gap: 8px; justify-content: center;
+      flex-wrap: wrap; margin-bottom: 2rem;
+    }
+    .tab-btn {
+      padding: 9px 20px; border-radius: 50px; border: 1.5px solid var(--border);
+      background: transparent; color: #7A5030;
+      font-family: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; transition: all .2s;
+    }
+    .tab-btn:hover { border-color: var(--saffron); color: var(--saffron); }
+    .tab-btn.active { background: linear-gradient(135deg, var(--saffron), #CC6600); color: white; border-color: transparent; }
+
+    .tool-panel { display: none; animation: fadeIn .4s ease; }
+    .tool-panel.active { display: block; }
+
+    /* Panel wrapper */
+    .panel-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 22px; padding: 2rem;
+    }
+
+    /* ── Inputs ── */
+    input, textarea {
+      width: 100%; background: #1A0C00;
+      border: 1.5px solid var(--border);
+      color: var(--text-light); padding: 13px 16px;
+      border-radius: 14px; font-family: inherit; font-size: .95rem;
+      outline: none; transition: border-color .2s, box-shadow .2s;
+      resize: vertical;
+    }
+    input:focus, textarea:focus {
+      border-color: var(--saffron);
+      box-shadow: 0 0 0 3px rgba(255,153,51,.12);
+    }
+    input::placeholder, textarea::placeholder { color: #4A2E10; }
+
+    /* ── Result boxes ── */
+    .result-box {
+      margin-top: 1.2rem; padding: 1.2rem 1.4rem;
+      background: var(--mid-bg); border-radius: 16px;
+      border: 1px solid var(--border); animation: fadeIn .35s ease;
+    }
+    .result-label {
+      font-size: .7rem; font-weight: 900; color: var(--saffron);
+      text-transform: uppercase; letter-spacing: .12em; margin-bottom: .6rem;
+    }
+    .result-text { color: var(--text-light); line-height: 1.85; font-size: 1.05rem; }
+    .result-note { color: #7A5030; font-size: .82rem; font-style: italic; margin-top: .6rem; border-top: 1px solid var(--border); padding-top: .6rem; }
+
+    /* ── Subhashita ── */
+    .verse-box {
+      background: linear-gradient(135deg, #1A0800, #250E00);
+      border-radius: 18px; padding: 2rem; text-align: center;
+      border: 1px solid var(--border); position: relative; overflow: hidden;
+    }
+    .verse-box::before {
+      content: "❝"; position: absolute; top: 10px; left: 18px;
+      font-size: 3.5rem; color: var(--saffron); opacity: .08;
+    }
+    .verse-text { font-size: 1.25rem; font-weight: 700; line-height: 1.9; margin-bottom: .8rem; }
+    .verse-roman { color: #7A5030; font-style: italic; font-size: .88rem; margin-bottom: 1rem; }
+    .verse-meaning { color: #B8883A; line-height: 1.8; margin-bottom: .6rem; }
+    .verse-source { color: #5A3810; font-size: .8rem; }
+
+    /* ── Chat ── */
+    #chat-box {
+      height: 300px; overflow-y: auto;
+      background: #070300; padding: 1rem;
+      border-radius: 16px; border: 1px solid var(--border);
+      margin-bottom: .8rem;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .chat-bubble { padding: 10px 14px; border-radius: 16px; max-width: 85%; line-height: 1.65; font-size: .9rem; }
+    .chat-ai   { background: #1A0C00; border: 1px solid var(--border); align-self: flex-start; }
+    .chat-user { background: linear-gradient(135deg,#CC6600,#FF9933); color: white; align-self: flex-end; }
+    .chat-row  { display: flex; }
+    .chat-row.user { justify-content: flex-end; }
+
+    /* ── Quick chips ── */
+    .chips { display: flex; gap: 7px; flex-wrap: wrap; margin-top: .9rem; }
+    .chip {
+      padding: 4px 12px; border-radius: 50px;
+      border: 1px solid var(--border); background: transparent;
+      cursor: pointer; font-size: .76rem; font-family: inherit;
+      color: #5A3810; transition: all .15s;
+    }
+    .chip:hover { border-color: var(--saffron); color: var(--saffron); }
+
+    /* ── Spinner ── */
+    .spinner {
+      width: 16px; height: 16px;
+      border: 2px solid rgba(255,255,255,.2);
+      border-top-color: white; border-radius: 50%;
+      animation: spin .7s linear infinite;
+      display: inline-block; vertical-align: middle;
+    }
+    .loading-pulse { animation: pulse 1.4s infinite; }
+
+    /* ── Stats ── */
+    .stats-strip {
+      background: #0F0700;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 1.6rem 5%;
+      display: flex; justify-content: space-around; flex-wrap: wrap; gap: 16px;
+    }
+    .stat { text-align: center; }
+    .stat-num { font-size: 1.8rem; font-weight: 900; }
+    .stat-label { color: #5A3810; font-size: .82rem; }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center; padding: 2.5rem 1rem;
+      border-top: 1px solid var(--border); color: #4A2E10;
+      background: #060300;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .gold-text { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="logo-area">
+    <svg class="mandala-spin" width="40" height="40" viewBox="0 0 100 100" fill="none">
+      <circle cx="50" cy="50" r="46" stroke="#FF9933" stroke-width="1.5" stroke-dasharray="5 5" opacity=".6"/>
+      <circle cx="50" cy="50" r="34" stroke="#FFD700" stroke-width="1" stroke-dasharray="3 4" opacity=".4"/>
+      <circle cx="50" cy="50" r="18" fill="#1A0800" stroke="#FF9933" stroke-width="1.2"/>
+      <text x="50" y="57" text-anchor="middle" font-size="17" font-family="serif" fill="#FF9933">ॐ</text>
+      <!-- 8 dots -->
+      <circle cx="50" cy="4"  r="2" fill="#FFD700" opacity=".7"/>
+      <circle cx="82" cy="18" r="2" fill="#FFD700" opacity=".7"/>
+      <circle cx="96" cy="50" r="2" fill="#FFD700" opacity=".7"/>
+      <circle cx="82" cy="82" r="2" fill="#FFD700" opacity=".7"/>
+      <circle cx="50" cy="96" r="2" fill="#FFD700" opacity=".7"/>
+      <circle cx="18" cy="82" r="2" fill="#FFD700" opacity=".7"/>
+      <circle cx="4"  cy="50" r="2" fill="#FFD700" opacity=".7"/>
+      <circle cx="18" cy="18" r="2" fill="#FFD700" opacity=".7"/>
+    </svg>
+    <div>
+      <div class="gold-brand">सृष्टिः</div>
+      <div style="font-size:.56rem;color:#4A2E10;letter-spacing:.16em;text-transform:uppercase">संस्कृतप्रतिष्ठानम्</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#home">मुखपृष्ठ</a>
+    <a href="#ai-tools">AI साधन</a>
+    <a href="#courses">पाठ्यक्रमाः</a>
+    <a href="#contact">सम्पर्कः</a>
+  </div>
+  <button class="btn-gold" style="padding:8px 18px;font-size:.85rem">प्रवेशः →</button>
+</nav>
+
+<!-- ── HERO ── -->
+<header class="hero" id="home">
+  <!-- rings -->
+  <div class="hero-ring" style="width:320px;height:320px;border:1px solid rgba(255,153,51,.1)"></div>
+  <div class="hero-ring" style="width:480px;height:480px;border:1px solid rgba(255,153,51,.05)"></div>
+  <!-- glyphs -->
+  <div class="hero-glyph" style="top:8%;left:5%">ॐ</div>
+  <div class="hero-glyph" style="top:8%;right:5%">श्री</div>
+  <div class="hero-glyph" style="bottom:10%;left:5%">स्व</div>
+  <div class="hero-glyph" style="bottom:10%;right:5%">ज्ञ</div>
+
+  <div class="mandala-hero">
+    <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+      <circle cx="50" cy="50" r="46" stroke="#FF9933" stroke-width="1" opacity=".4"/>
+      <circle cx="50" cy="50" r="36" stroke="#FFD700" stroke-width=".6" opacity=".3"/>
+      <!-- petals -->
+      <ellipse cx="50" cy="14" rx="5" ry="10" fill="#FF9933" opacity=".2"/>
+      <ellipse cx="77" cy="27" rx="5" ry="10" transform="rotate(45,77,27)" fill="#FF9933" opacity=".2"/>
+      <ellipse cx="86" cy="50" rx="5" ry="10" transform="rotate(90,86,50)" fill="#FF9933" opacity=".2"/>
+      <ellipse cx="77" cy="73" rx="5" ry="10" transform="rotate(135,77,73)" fill="#FF9933" opacity=".2"/>
+      <ellipse cx="50" cy="86" rx="5" ry="10" transform="rotate(180,50,86)" fill="#FF9933" opacity=".2"/>
+      <ellipse cx="23" cy="73" rx="5" ry="10" transform="rotate(225,23,73)" fill="#FF9933" opacity=".2"/>
+      <ellipse cx="14" cy="50" rx="5" ry="10" transform="rotate(270,14,50)" fill="#FF9933" opacity=".2"/>
+      <ellipse cx="23" cy="27" rx="5" ry="10" transform="rotate(315,23,27)" fill="#FF9933" opacity=".2"/>
+      <!-- centre -->
+      <circle cx="50" cy="50" r="20" fill="#1A0800" stroke="#FF9933" stroke-width="1.2"/>
+      <text x="50" y="57" text-anchor="middle" font-size="18" font-family="serif" fill="#FF9933">ॐ</text>
+    </svg>
+  </div>
+
+  <p style="font-size:.75rem;font-weight:900;color:var(--saffron);letter-spacing:.22em;text-transform:uppercase;margin-bottom:12px">
+    सृष्टिः संस्कृतप्रतिष्ठानम्
+  </p>
+  <h1 class="gold-text">विद्या नाम नरस्य<br/>रूपमधिकम्</h1>
+  <p style="font-size:1.1rem;color:#B8883A;font-style:italic;margin-bottom:.5rem">
+    "Knowledge is the highest adornment of a person"
+  </p>
+  <p style="color:#5A3810;margin-bottom:2rem;font-size:.95rem">संस्कृतस्य प्रचारः प्रसारश्च · Learn Sanskrit simply &amp; traditionally</p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+    <button class="btn-gold" onclick="document.getElementById('ai-tools').scrollIntoView({behavior:'smooth'})">अद्यैव आरभत →</button>
+    <button class="btn-outline" onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'})">पाठ्यक्रमाः</button>
+  </div>
+  <div style="position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(transparent,var(--deep-bg))"></div>
+</header>
+
+<!-- ── STATS ── -->
+<div class="stats-strip">
+  <div class="stat"><div class="stat-num gold-brand">५,०००+</div><div class="stat-label">छात्राः</div></div>
+  <div class="stat"><div class="stat-num gold-brand">२०+</div><div class="stat-label">आचार्याः</div></div>
+  <div class="stat"><div class="stat-num gold-brand">४८</div><div class="stat-label">देशाः</div></div>
+  <div class="stat"><div class="stat-num gold-brand">१०+</div><div class="stat-label">वर्षाणि</div></div>
+</div>
+
+<!-- ── AI TOOLS ── -->
+<section class="ai-container" id="ai-tools">
+  <div class="sec-title">AI संस्कृत-साधन 🤖</div>
+  <div class="ornament">— ✦ —</div>
+  <p class="sec-sub">Powered by Claude AI — your 24×7 Sanskrit companion</p>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="tb-translate"  onclick="showTab('translate',this)">🔤 अनुवादक</button>
+    <button class="tab-btn"        id="tb-subhashita" onclick="showTab('subhashita',this)">✨ सुभाषितम्</button>
+    <button class="tab-btn"        id="tb-chat"       onclick="showTab('chat',this)">💬 आचार्य AI</button>
+  </div>
+
+  <!-- ── TRANSLATE ── -->
+  <div id="panel-translate" class="tool-panel active">
+    <div class="panel-box">
+      <p style="color:#5A3810;font-size:.82rem;margin-bottom:.8rem">Sanskrit ↔ Hindi ↔ English — auto-detected</p>
+      <textarea id="trans-input" rows="3" placeholder="यहाँ संस्कृत, हिंदी, या English लिखें..."></textarea>
+      <button class="btn-gold" id="trans-btn" onclick="handleTranslate()" style="width:100%;margin-top:.2rem">
+        अनुवाद करें →
+      </button>
+      <div class="chips">
+        <button class="chip" onclick="setTrans('अहं संस्कृतं पठामि')">अहं संस्कृतं पठामि</button>
+        <button class="chip" onclick="setTrans('सत्यमेव जयते')">सत्यमेव जयते</button>
+        <button class="chip" onclick="setTrans('Knowledge is power')">Knowledge is power</button>
+        <button class="chip" onclick="setTrans('विद्या ददाति विनयम्')">विद्या ददाति विनयम्</button>
+      </div>
+      <div id="trans-result" style="display:none" class="result-box">
+        <div class="result-label">✦ अनुवाद</div>
+        <span id="trans-lang" style="display:none;padding:3px 10px;border-radius:50px;background:rgba(255,153,51,.1);color:#7A5030;font-size:.72rem;font-weight:700;margin-bottom:8px;display:inline-block"></span>
+        <div id="trans-text" class="result-text"></div>
+        <div id="trans-notes" class="result-note" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SUBHASHITA ── -->
+  <div id="panel-subhashita" class="tool-panel">
+    <div class="panel-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem;flex-wrap:wrap;gap:10px">
+        <span style="padding:4px 14px;border-radius:50px;background:rgba(255,153,51,.12);color:var(--saffron);font-size:.78rem;font-weight:700">✨ आज का सुभाषितम्</span>
+        <button class="btn-gold" id="sub-btn" onclick="fetchSubhashita()" style="padding:8px 18px;font-size:.82rem">नया श्लोक 🔄</button>
+      </div>
+      <div id="sub-content" class="verse-box">
+        <div class="loading-pulse" style="color:#5A3810;font-style:italic;text-align:center;padding:1.5rem">
+          श्लोक लोड हो रहा है...
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CHAT ── -->
+  <div id="panel-chat" class="tool-panel">
+    <div class="panel-box" style="padding:0;overflow:hidden">
+      <!-- chat header -->
+      <div style="background:linear-gradient(135deg,#1A0800,#250E00);padding:14px 18px;display:flex;align-items:center;gap:12px">
+        <div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--saffron),#CC6600);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0">🧑‍🏫</div>
+        <div>
+          <div style="font-weight:800;font-size:.95rem">आचार्य-सहायकः</div>
+          <div style="color:#7A5030;font-size:.72rem">● AI-powered · Claude द्वारा संचालित</div>
+        </div>
+      </div>
+      <!-- messages -->
+      <div id="chat-box">
+        <div class="chat-row">
+          <div class="chat-bubble chat-ai">नमस्ते वत्स! 🙏 मैं आपका आचार्य हूँ। संस्कृत भाषा, व्याकरण, या साहित्य से सम्बंधित कोई भी प्रश्न पूछें।</div>
+        </div>
+      </div>
+      <!-- input row -->
+      <div style="padding:10px 14px;border-top:1px solid var(--border);display:flex;gap:9px;background:var(--card-bg)">
+        <input id="chat-input" type="text" placeholder="प्रश्न पूछें... (Enter से भेजें)" style="margin:0;border-radius:50px;flex-grow:1"
+          onkeydown="if(event.key==='Enter')sendChat()"/>
+        <button class="btn-gold" id="chat-send" onclick="sendChat()" style="padding:10px 18px;flex-shrink:0">→</button>
+      </div>
+      <!-- quick prompts -->
+      <div style="padding:8px 14px 12px;background:var(--card-bg)">
+        <div class="chips">
+          <button class="chip" onclick="setChat('सन्धि क्या है?')">सन्धि क्या है?</button>
+          <button class="chip" onclick="setChat('कालिदास कौन थे?')">कालिदास कौन थे?</button>
+          <button class="chip" onclick="setChat('वेद कितने हैं?')">वेद कितने हैं?</button>
+          <button class="chip" onclick="setChat('ॐ का अर्थ?')">ॐ का अर्थ?</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── COURSES ── -->
+<section id="courses" style="max-width:900px;margin:0 auto;padding:0 1.5rem 4rem">
+  <div class="sec-title">पाठ्यक्रमाः</div>
+  <div class="ornament">❧ ❧ ❧</div>
+  <p class="sec-sub">Choose your path in the journey of Sanskrit</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px">
+    <div class="panel-box" style="cursor:pointer;transition:transform .2s,border-color .2s" onmouseover="this.style.transform='translateY(-5px)';this.style.borderColor='var(--saffron)'" onmouseout="this.style.transform='';this.style.borderColor='var(--border)'">
+      <div style="font-size:2.4rem;margin-bottom:12px">🌱</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <strong>प्रारम्भिक</strong>
+        <span style="padding:2px 9px;border-radius:50px;background:#22c55e22;color:#22c55e;border:1px solid #22c55e44;font-size:.68rem;font-weight:700">Beginner</span>
+      </div>
+      <div style="color:#5A3810;font-size:.75rem;margin-bottom:12px">⏱ ३ माह · 💰 निःशुल्क</div>
+      <div style="color:#B8883A;font-size:.86rem">वर्णमाला · शब्दरूप · धातुरूप</div>
+      <button class="btn-gold" style="width:100%;margin-top:14px;padding:9px;font-size:.85rem">पंजीकरण →</button>
+    </div>
+    <div class="panel-box" style="cursor:pointer;transition:transform .2s,border-color .2s" onmouseover="this.style.transform='translateY(-5px)';this.style.borderColor='var(--saffron)'" onmouseout="this.style.transform='';this.style.borderColor='var(--border)'">
+      <div style="font-size:2.4rem;margin-bottom:12px">📜</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <strong>मध्यम</strong>
+        <span style="padding:2px 9px;border-radius:50px;background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b44;font-size:.68rem;font-weight:700">Intermediate</span>
+      </div>
+      <div style="color:#5A3810;font-size:.75rem;margin-bottom:12px">⏱ ६ माह · 💰 ₹२,४००</div>
+      <div style="color:#B8883A;font-size:.86rem">सन्धि · समास · कारक</div>
+      <button class="btn-gold" style="width:100%;margin-top:14px;padding:9px;font-size:.85rem">पंजीकरण →</button>
+    </div>
+    <div class="panel-box" style="cursor:pointer;transition:transform .2s,border-color .2s" onmouseover="this.style.transform='translateY(-5px)';this.style.borderColor='var(--saffron)'" onmouseout="this.style.transform='';this.style.borderColor='var(--border)'">
+      <div style="font-size:2.4rem;margin-bottom:12px">🔱</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <strong>उन्नत</strong>
+        <span style="padding:2px 9px;border-radius:50px;background:#a78bfa22;color:#a78bfa;border:1px solid #a78bfa44;font-size:.68rem;font-weight:700">Advanced</span>
+      </div>
+      <div style="color:#5A3810;font-size:.75rem;margin-bottom:12px">⏱ १ वर्ष · 💰 ₹४,८००</div>
+      <div style="color:#B8883A;font-size:.86rem">वेद · उपनिषद् · दर्शन</div>
+      <button class="btn-gold" style="width:100%;margin-top:14px;padding:9px;font-size:.85rem">पंजीकरण →</button>
+    </div>
+    <div class="panel-box" style="cursor:pointer;transition:transform .2s,border-color .2s" onmouseover="this.style.transform='translateY(-5px)';this.style.borderColor='var(--saffron)'" onmouseout="this.style.transform='';this.style.borderColor='var(--border)'">
+      <div style="font-size:2.4rem;margin-bottom:12px">🕉️</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <strong>गुरुकुल</strong>
+        <span style="padding:2px 9px;border-radius:50px;background:#FF993322;color:#FF9933;border:1px solid #FF993344;font-size:.68rem;font-weight:700">Gurukul</span>
+      </div>
+      <div style="color:#5A3810;font-size:.75rem;margin-bottom:12px">⏱ २ वर्ष · 💰 ₹९,६००</div>
+      <div style="color:#B8883A;font-size:.86rem">सम्पूर्ण पाठ्यक्रम · प्रमाणपत्र</div>
+      <button class="btn-gold" style="width:100%;margin-top:14px;padding:9px;font-size:.85rem">पंजीकरण →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact" style="max-width:640px;margin:0 auto;padding:0 1.5rem 5rem">
+  <div class="sec-title">सम्पर्कः</div>
+  <div class="ornament">— ✦ —</div>
+  <div class="panel-box">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+      <input id="c-name"  placeholder="आपका नाम / Your Name"/>
+      <input id="c-email" type="email" placeholder="ई-मेल / Email"/>
+    </div>
+    <textarea id="c-msg" rows="3" placeholder="संदेश / Message..." style="margin-bottom:14px"></textarea>
+    <button class="btn-gold" style="width:100%;padding:13px" onclick="handleContact()">संदेश भेजें →</button>
+    <div id="contact-status" style="display:none;margin-top:12px;padding:11px 16px;border-radius:12px;text-align:center;font-weight:700;font-size:.9rem"></div>
+  </div>
+  <div style="display:flex;justify-content:center;gap:32px;margin-top:1.5rem;flex-wrap:wrap">
+    <div style="text-align:center"><div style="font-size:1.3rem">📧</div><div style="color:#5A3810;font-size:.75rem">info@srishti.org</div></div>
+    <div style="text-align:center"><div style="font-size:1.3rem">📞</div><div style="color:#5A3810;font-size:.75rem">+91 98765 43210</div></div>
+    <div style="text-align:center"><div style="font-size:1.3rem">📍</div><div style="color:#5A3810;font-size:.75rem">Varanasi, UP</div></div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <svg width="36" height="36" viewBox="0 0 100 100" fill="none" style="margin-bottom:8px">
+    <circle cx="50" cy="50" r="46" stroke="#FF9933" stroke-width="1" opacity=".4"/>
+    <circle cx="50" cy="50" r="18" fill="#1A0800" stroke="#FF9933" stroke-width="1"/>
+    <text x="50" y="57" text-anchor="middle" font-size="17" font-family="serif" fill="#FF9933">ॐ</text>
+  </svg>
+  <p style="color:#3A2010;font-size:.88rem">© २०२६ सृष्टिः संस्कृतप्रतिष्ठानम् · सर्वाधिकार सुरक्षित</p>
+  <p style="margin-top:6px" class="gold-brand" style="font-size:.88rem">सर्वे भवन्तु सुखिनः 🙏</p>
+</footer>
+
+<script>
+/* ════════════════════════════════════════════
+   Claude API helper
+════════════════════════════════════════════ */
+const API = "https://api.anthropic.com/v1/messages";
+
+async function claude(system, user, maxTokens = 700) {
+  const res = await fetch(API, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: "claude-sonnet-4-20250514",
+      max_tokens: maxTokens,
+      system,
+      messages: [{ role: "user", content: user }]
+    })
+  });
+  const d = await res.json();
+  return (d.content || []).map(b => b.text || "").join("") || "";
+}
+
+function parseJSON(raw) {
+  return JSON.parse(raw.replace(/```json|```/g, "").trim());
+}
+
+/* ════════════════════════════════════════════
+   Tab switching
+════════════════════════════════════════════ */
+function showTab(id, btn) {
+  document.querySelectorAll(".tool-panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("panel-" + id).classList.add("active");
+  btn.classList.add("active");
+  if (id === "subhashita" && !subLoaded) fetchSubhashita();
+}
+let subLoaded = false;
+
+/* ════════════════════════════════════════════
+   🔤 Translator
+════════════════════════════════════════════ */
+const TRANS_SYS = `You are a Sanskrit scholar. Translate the given text between Sanskrit, Hindi, and English — auto-detect the source language.
+Return ONLY a JSON object, no markdown:
+{"translation":"<translated text>","script":"<detected source language name>","notes":"<brief interesting linguistic note, or empty string>"}`;
+
+function setTrans(txt) { document.getElementById("trans-input").value = txt; }
+
+async function handleTranslate() {
+  const input = document.getElementById("trans-input").value.trim();
+  if (!input) return;
+  const btn = document.getElementById("trans-btn");
+  const result = document.getElementById("trans-result");
+  btn.innerHTML = '<span class="spinner"></span> अनुवाद हो रहा है...';
+  btn.disabled = true;
+  result.style.display = "none";
+  try {
+    const raw = await claude(TRANS_SYS, `Translate: "${input}"`);
+    const d = parseJSON(raw);
+    document.getElementById("trans-text").textContent = d.translation;
+    const lang = document.getElementById("trans-lang");
+    if (d.script) { lang.textContent = d.script; lang.style.display = "inline-block"; }
+    else lang.style.display = "none";
+    const notes = document.getElementById("trans-notes");
+    if (d.notes) { notes.textContent = "📝 " + d.notes; notes.style.display = "block"; }
+    else notes.style.display = "none";
+    result.style.display = "block";
+  } catch {
+    document.getElementById("trans-text").textContent = "अनुवाद उपलब्ध नहीं। पुनः प्रयास करें।";
+    document.getElementById("trans-lang").style.display = "none";
+    document.getElementById("trans-notes").style.display = "none";
+    result.style.display = "block";
+  }
+  btn.innerHTML = "अनुवाद करें →";
+  btn.disabled = false;
+}
+
+/* ════════════════════════════════════════════
+   ✨ Subhashita
+════════════════════════════════════════════ */
+const SUB_SYS = `You are a Sanskrit scholar. Return ONE beautiful subhashita (Sanskrit proverb/verse).
+Return ONLY a JSON object, no markdown:
+{"verse":"<Sanskrit verse in Devanagari>","transliteration":"<Roman transliteration>","meaning":"<Hindi meaning>","source":"<source text name>"}`;
+
+async function fetchSubhashita() {
+  subLoaded = true;
+  const btn = document.getElementById("sub-btn");
+  const box = document.getElementById("sub-content");
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>';
+  box.innerHTML = '<div class="loading-pulse" style="color:#5A3810;font-style:italic;text-align:center;padding:2rem">श्लोक लोड हो रहा है...</div>';
+  try {
+    const raw = await claude(SUB_SYS, "Give today's subhashita.");
+    const s = parseJSON(raw);
+    box.innerHTML = `
+      <p class="verse-text">${s.verse}</p>
+      <p class="verse-roman">${s.transliteration}</p>
+      <p class="verse-meaning">${s.meaning}</p>
+      <p class="verse-source">— ${s.source}</p>`;
+  } catch {
+    box.innerHTML = `
+      <p class="verse-text">विद्या ददाति विनयम्</p>
+      <p class="verse-roman">Vidyā dadāti vinayam</p>
+      <p class="verse-meaning">विद्या विनय देती है।</p>
+      <p class="verse-source">— हितोपदेश</p>`;
+  }
+  btn.innerHTML = "नया श्लोक 🔄";
+  btn.disabled = false;
+}
+
+/* ════════════════════════════════════════════
+   💬 Chat
+════════════════════════════════════════════ */
+const CHAT_SYS = `आप सृष्टिः संस्कृतप्रतिष्ठानम् के विशेषज्ञ आचार्य हैं।
+संस्कृत व्याकरण, साहित्य, दर्शन के प्रश्नों का उत्तर संक्षेप में हिंदी और संस्कृत में दें।
+यदि उचित हो तो संस्कृत उद्धरण दें। अधिकतम ३-४ वाक्य।`;
+
+let chatHistory = [];
+
+function setChat(txt) {
+  document.getElementById("chat-input").value = txt;
+  document.getElementById("chat-input").focus();
+}
+
+async function sendChat() {
+  const input = document.getElementById("chat-input");
+  const msg = input.value.trim();
+  if (!msg) return;
+  input.value = "";
+  const box = document.getElementById("chat-box");
+  const btn = document.getElementById("chat-send");
+
+  // user bubble
+  const userRow = document.createElement("div");
+  userRow.className = "chat-row user";
+  userRow.innerHTML = `<div class="chat-bubble chat-user">${escapeHtml(msg)}</div>`;
+  box.appendChild(userRow);
+
+  // loading bubble
+  const loadRow = document.createElement("div");
+  loadRow.className = "chat-row";
+  loadRow.innerHTML = `<div class="chat-bubble chat-ai loading-pulse" style="color:#5A3810">आचार्य सोच रहे हैं...</div>`;
+  box.appendChild(loadRow);
+  box.scrollTop = box.scrollHeight;
+
+  btn.disabled = true;
+  chatHistory.push("छात्र: " + msg);
+
+  try {
+    const resp = await claude(CHAT_SYS, chatHistory.join("\n"), 500);
+    chatHistory.push("आचार्य: " + resp);
+    loadRow.remove();
+    const aiRow = document.createElement("div");
+    aiRow.className = "chat-row";
+    aiRow.innerHTML = `<div class="chat-bubble chat-ai">${escapeHtml(resp)}</div>`;
+    box.appendChild(aiRow);
+  } catch {
+    loadRow.remove();
+    const errRow = document.createElement("div");
+    errRow.className = "chat-row";
+    errRow.innerHTML = `<div class="chat-bubble chat-ai" style="color:#EF9A9A">क्षमा करें, पुनः प्रयास करें।</div>`;
+    box.appendChild(errRow);
+  }
+
+  box.scrollTop = box.scrollHeight;
+  btn.disabled = false;
+}
+
+function escapeHtml(s) {
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+/* ════════════════════════════════════════════
+   Contact
+════════════════════════════════════════════ */
+function handleContact() {
+  const name  = document.getElementById("c-name").value.trim();
+  const email = document.getElementById("c-email").value.trim();
+  const el    = document.getElementById("contact-status");
+  if (!name || !email) {
+    el.style.display = "block";
+    el.style.background = "#1F0A0A"; el.style.border = "1px solid #EF5350"; el.style.color = "#EF9A9A";
+    el.textContent = "⚠️ कृपया नाम और ई-मेल भरें।";
+    return;
+  }
+  el.style.display = "block";
+  el.style.background = "#0A1F0A"; el.style.border = "1px solid #4CAF50"; el.style.color = "#81C784";
+  el.textContent = "✅ धन्यवादः! हम शीघ्र संपर्क करेंगे। 🙏";
+}
+
+/* Auto-load subhashita on page load */
+window.addEventListener("load", fetchSubhashita);
+</script>
+</body>
+</html>
